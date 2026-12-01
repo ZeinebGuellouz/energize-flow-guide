@@ -79,7 +79,7 @@ export async function submitDiscoveryForm(
   try {
     const response = await emailjs.send(serviceId, templateId, {
       ...data,
-      to_email: "zeineb.guellouz@medtech.tn",
+      to_email: "monia.lacheb@gmail.com",
     });
 
     if (response.status !== 200) {
@@ -121,7 +121,7 @@ export async function submitRequestForm(
   try {
     const response = await emailjs.send(serviceId, templateId, {
       ...data,
-      to_email: "zeineb.guellouz@medtech.tn",
+      to_email: "monia.lacheb@gmail.com",
     });
 
     if (response.status !== 200) {

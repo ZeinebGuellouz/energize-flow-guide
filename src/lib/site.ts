@@ -4,7 +4,7 @@ export const SITE = {
   phone: "06.98.89.04.01",
   phoneIntl: "+33698890401",
   whatsapp: "33698890401",
-  email: "zeineb.guellouz@medtech.tn",
+  email: "monia.lacheb@gmail.com",
   address: "114 Rue Victor Reybaud, 83600 Fréjus Plage",
   addressLine1: "114 Rue Victor Reybaud",
   addressLine2: "",

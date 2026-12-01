@@ -110,7 +110,7 @@ VITE_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxxxxxxxxxx_xxxxx
 
 1. Refresh your app
 2. Try submitting the discovery form
-3. You should receive an email at zeineb.guellouz@medtech.tn
+3. You should receive an email at monia.lacheb@gmail.com
 
 ---
 
