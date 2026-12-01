@@ -1,4 +1,4 @@
-import { MapPin, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 export const ContactInfo = () => {
@@ -44,6 +44,10 @@ export const ContactInfo = () => {
             >
               <MessageCircle className="w-5 h-5 text-accent shrink-0" />
               <span className="font-semibold">WhatsApp</span>
+            </a>
+            <a href={`mailto:${SITE.email}`} className="flex gap-3 items-center hover:text-accent">
+              <Mail className="w-5 h-5 text-accent shrink-0" />
+              <span className="font-semibold break-all">{SITE.email}</span>
             </a>
           </div>
         </div>
