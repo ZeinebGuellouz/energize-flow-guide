@@ -43,8 +43,8 @@ const Herbalife = () => {
   return (
     <Layout>
       <SEO
-        title="Nutrition Fréjus | EMS, récupération & bar à smoothies"
-        description="Nutrition à Fréjus Plage : accompagnement nutritionnel, récupération après séance EMS, contrôle du poids, énergie et bar à smoothies VitaFit."
+        title="Coaching nutrition et bar à smoothies à Fréjus | VitaFit"
+        description="Coaching nutrition à Fréjus Plage : bilan, conseils pour la perte de poids et la récupération, et bar à smoothies VitaFit en complément de vos séances EMS."
         path="/nutrition"
       />
 

@@ -242,8 +242,8 @@ const Pricing = () => {
   return (
     <Layout>
       <SEO
-        title="Tarifs EMS Fréjus Plage | Découverte, packs & abonnements"
-        description="Tarifs EMS à Fréjus : séance découverte à -50%, packs 1 à 20 séances dès 28€, abonnements solo et duo pour perte de poids, tonification et remise en forme."
+        title="Tarifs EMS Fréjus : séance 39 €, packs et abonnements | VitaFit"
+        description="Tarifs EMS à Fréjus Plage : séance à 39 €, packs de séances et abonnements solo ou duo. Première séance découverte à -50 % chez VitaFit, sans engagement."
         path="/tarifs"
       />
 

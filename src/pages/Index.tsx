@@ -87,8 +87,8 @@ const Index = () => {
   return (
     <Layout>
       <SEO
-        title="Salle de sport à Fréjus | EMS, Coaching personnalisé & Nutrition | VitaFit EMS"
-        description="Salle de sport à Fréjus Plage spécialisée en électrostimulation EMS, coaching personnalisé et nutrition. Perte de poids, tonification et remise en forme. Réservez votre séance découverte à -50 % dès aujourd'hui."
+        title="Salle de sport EMS à Fréjus Plage – Séance découverte -50 % | VitaFit"
+        description="Salle de sport EMS à Fréjus Plage : séances de 25 min avec coach, perte de poids, tonification et nutrition. Réservez votre première séance à -50 %."
         path="/"
         jsonLd={faqJsonLd}
       />

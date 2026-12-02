@@ -1,3 +1,4 @@
+import { PrivacyNote } from "@/components/site/PrivacyNote";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,7 +39,7 @@ const isSunday = (dateStr: string) => {
 };
 
 const schema = z.object({
-  civilite: z.enum(["mme", "mr"] as const, { message: "Sélectionnez une civilité" }),
+  civilite: z.enum(["mme", "mr"] as const).optional(),
   nom: z.string().trim().min(2, "Nom requis").max(60),
   prenom: z.string().trim().min(2, "Prénom requis").max(60),
   email: z.string().trim().email("Email invalide").max(150),
@@ -79,7 +80,7 @@ export const EmsRequestForm = ({
   });
 
   const onSubmit = async (data: FormValues) => {
-    const civText = data.civilite === "mme" ? "Madame" : "Monsieur";
+    const civText = data.civilite === "mme" ? "Madame" : data.civilite === "mr" ? "Monsieur" : "Non renseignée";
 
     const formData = {
       from_name: `${data.prenom} ${data.nom}`,
@@ -147,7 +148,7 @@ export const EmsRequestForm = ({
       </div>
 
       <div className="mb-5">
-        <Label className="mb-2 block">Civilité *</Label>
+        <Label className="mb-2 block">Civilité</Label>
         <RadioGroup
           value={civ}
           onValueChange={(v) => setValue("civilite", v as "mme" | "mr", { shouldValidate: true })}
@@ -225,6 +226,7 @@ export const EmsRequestForm = ({
       <p className="text-xs text-muted-foreground text-center mt-3">
         Réponse personnalisée sous 24h ouvrées
       </p>
+      <PrivacyNote />
     </form>
   );
 };

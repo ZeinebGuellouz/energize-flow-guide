@@ -7,8 +7,8 @@ const Contact = () => {
   return (
     <Layout>
       <SEO
-        title="Contact | VitaFit Fréjus Plage"
-        description="Contactez VitaFit Fréjus Plage : adresse, téléphone, horaires et formulaire pour réserver votre séance EMS découverte."
+        title="Contact et accès – 114 rue Victor Reybaud, Fréjus | VitaFit"
+        description="Contactez VitaFit au 06 98 89 04 01 ou venez au 114 rue Victor Reybaud à Fréjus Plage. Horaires, plan d'accès et réservation de votre séance EMS."
         path="/contact"
       />
       <PageHero

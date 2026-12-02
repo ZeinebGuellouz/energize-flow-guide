@@ -55,7 +55,7 @@ const BlogArticle = () => {
   return (
     <Layout>
       <SEO
-        title={article.seoTitle}
+        title={`${article.title} | VitaFit`}
         description={article.description}
         path={`/blog/${article.slug}`}
         jsonLd={jsonLd}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SITE, scrollToId } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ const NAV = [
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export const Header = () => {
           : "bg-background/90 backdrop-blur-md"
       )}
     >
-      <div className="w-full max-w-7xl mx-auto px-1.5 sm:px-4 md:px-6 flex items-center gap-1 h-16 md:h-20 overflow-hidden">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 flex items-center gap-2 md:gap-1 h-16 md:h-20 overflow-hidden">
         <Link
           to="/"
           className="flex items-center gap-1.5 shrink-0"
@@ -59,7 +61,7 @@ export const Header = () => {
         </Link>
 
         <nav
-          className="min-w-0 flex-1 flex items-center justify-start md:justify-center gap-0.5 overflow-x-hidden"
+          className="hidden md:flex min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-hidden"
           aria-label="Navigation principale"
         >
           {NAV.map((item) => (
@@ -79,6 +81,49 @@ export const Header = () => {
           ))}
         </nav>
 
+        <div className="flex-1 md:hidden" />
+        <a
+          href={`tel:${SITE.phoneIntl}`}
+          onClick={() => {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "click_phone" });
+          }}
+          className="md:hidden shrink-0 inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-accent text-accent-foreground text-sm font-bold shadow-glow"
+        >
+          <Phone className="w-4 h-4" /> Appeler
+        </a>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              aria-label="Ouvrir le menu"
+              className="md:hidden shrink-0 grid place-items-center w-10 h-10 rounded-full bg-secondary text-foreground"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[80vw] max-w-xs">
+            <SheetTitle className="mb-4">Menu</SheetTitle>
+            <nav className="flex flex-col gap-1" aria-label="Navigation mobile">
+              {NAV.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => {
+                    setOpen(false);
+                    handleNavClick(item);
+                  }}
+                  className={cn(
+                    "px-4 py-3 rounded-xl text-base font-semibold",
+                    pathname === item.to ? "text-accent bg-secondary" : "text-foreground hover:bg-secondary"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
         <a
   href={`tel:${SITE.phoneIntl}`}
   aria-label={`Appeler ${SITE.phone}`}
@@ -88,7 +133,7 @@ export const Header = () => {
       event: "click_phone",
     });
   }}
-  className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 md:w-auto md:h-auto rounded-full md:rounded-none bg-secondary md:bg-transparent text-foreground/80 hover:text-accent grid md:flex place-items-center md:items-center md:gap-2 transition-colors"
+  className="hidden md:flex shrink-0 items-center gap-2 text-foreground/80 hover:text-accent transition-colors"
 >
   <Phone className="w-4 h-4" />
 

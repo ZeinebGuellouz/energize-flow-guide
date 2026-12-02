@@ -40,7 +40,11 @@ export const Footer = () => {
 
       <div className="container-px max-w-6xl mx-auto mt-6 pt-4 border-t border-primary-foreground/10 text-xs text-primary-foreground/50 flex flex-col sm:flex-row gap-1 sm:justify-between">
         <p>© {new Date().getFullYear()} {SITE.name}. Tous droits réservés.</p>
-        <p>Mentions légales · Confidentialité</p>
+        <p>
+          <Link to="/mentions-legales" className="hover:text-accent transition-colors">Mentions légales</Link>
+          {" · "}
+          <Link to="/confidentialite" className="hover:text-accent transition-colors">Confidentialité</Link>
+        </p>
       </div>
     </footer>
   );

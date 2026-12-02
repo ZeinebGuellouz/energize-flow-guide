@@ -29,8 +29,8 @@ const Blog = () => {
   return (
     <Layout>
       <SEO
-        title="Blog EMS, perte de poids & nutrition | VitaFit Fréjus Plage"
-        description="Conseils EMS, perte de poids, nutrition sportive et remise en forme à Fréjus Plage. Le blog du studio VitaFit."
+        title="Blog EMS, nutrition et remise en forme à Fréjus | VitaFit"
+        description="Le blog VitaFit Fréjus Plage : conseils EMS, perte de poids, nutrition sportive et remise en forme, rédigés par nos coachs pour progresser à votre rythme."
         path="/blog"
         jsonLd={jsonLd}
       />

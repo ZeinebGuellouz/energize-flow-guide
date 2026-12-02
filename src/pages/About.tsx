@@ -32,8 +32,8 @@ const About = () => {
   return (
     <Layout>
 <SEO
-  title="VitaFit EMS Fréjus | Salle de sport EMS & nutrition"
-  description="Découvrez VitaFit EMS Fréjus : salle de sport EMS à Fréjus Plage, électrostimulation, coaching personnalisé, nutrition, perte de poids et tonification."
+  title="Studio EMS à Fréjus Plage : notre équipe et nos valeurs | VitaFit"
+  description="Découvrez VitaFit, studio EMS à Fréjus Plage : une équipe de coachs à votre écoute, un suivi personnalisé et des valeurs de bienveillance et de résultats."
   path="/a-propos"
 />
 

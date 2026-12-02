@@ -1,3 +1,4 @@
+import { PrivacyNote } from "@/components/site/PrivacyNote";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -79,9 +80,7 @@ const isSunday = (dateStr: string) => {
 };
 
 const schema = z.object({
-  civilite: z.enum(["mme", "mr"] as const, {
-    message: "Sélectionnez une civilité",
-  }),
+  civilite: z.enum(["mme", "mr"] as const).optional(),
 
   nom: z.string().trim().min(2, "Nom requis").max(60),
 
@@ -97,7 +96,8 @@ const schema = z.object({
   codePostal: z
     .string()
     .trim()
-    .regex(/^[0-9]{5}$/, "Code postal à 5 chiffres"),
+    .regex(/^([0-9]{5})?$/, "Code postal à 5 chiffres")
+    .optional(),
 
   invitePar: z.string().trim().max(100).optional(),
 
@@ -111,9 +111,7 @@ const schema = z.object({
 
   creneau: z.string().min(1, "Créneau requis"),
 
-  smsOk: z.literal(true, {
-    message: "Acceptation requise",
-  }),
+  smsOk: z.boolean().optional(),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -133,7 +131,7 @@ export const DiscoveryForm = () => {
 
   const onSubmit = async (data: FormValues) => {
     const civText =
-      data.civilite === "mme" ? "Madame" : "Monsieur";
+      data.civilite === "mme" ? "Madame" : data.civilite === "mr" ? "Monsieur" : "Non renseignée";
 
     const formData = {
       from_name: `${data.prenom} ${data.nom}`,
@@ -144,11 +142,11 @@ export const DiscoveryForm = () => {
       prenom: data.prenom,
       email: data.email,
       mobile: data.mobile,
-      code_postal: data.codePostal,
+      code_postal: data.codePostal || "Non renseigné",
       invite_par: data.invitePar || "Non renseigné",
       date: data.dateSouhaitee,
       creneau: data.creneau,
-      sms_accepte: "Oui",
+      sms_accepte: data.smsOk ? "Oui" : "Non",
     };
 
     const result = await submitDiscoveryForm(formData);
@@ -220,7 +218,7 @@ export const DiscoveryForm = () => {
 
       <div className="mb-4">
         <Label className="mb-2 block text-sm">
-          Civilité *
+          Civilité
         </Label>
 
         <RadioGroup
@@ -281,7 +279,7 @@ export const DiscoveryForm = () => {
           />
         </Field>
 
-        <Field label="Code postal *" error={errors.codePostal?.message}>
+        <Field label="Code postal" error={errors.codePostal?.message}>
           <Input
             {...register("codePostal")}
             placeholder="83600"
@@ -359,7 +357,7 @@ export const DiscoveryForm = () => {
           onCheckedChange={(v) =>
             setValue(
               "smsOk",
-              v === true ? true : (false as never),
+              v === true,
               {
                 shouldValidate: true,
               }
@@ -372,7 +370,7 @@ export const DiscoveryForm = () => {
           className="text-xs sm:text-sm leading-snug cursor-pointer"
         >
           J'accepte de recevoir des SMS d'information de la part de VitaFit
-          Fréjus Plage. *
+          Fréjus Plage. (facultatif)
 
           {errors.smsOk && (
             <span className="block text-destructive text-xs mt-1">
@@ -397,6 +395,7 @@ export const DiscoveryForm = () => {
       <p className="text-xs text-muted-foreground text-center mt-2.5">
         Sans engagement · Réponse sous 24h ouvrées
       </p>
+      <PrivacyNote />
     </form>
   );
 };

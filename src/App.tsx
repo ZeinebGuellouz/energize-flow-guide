@@ -16,6 +16,8 @@ import Pricing from "./pages/Pricing.tsx";
 import Contact from "./pages/Contact.tsx";
 import Blog from "./pages/Blog.tsx";
 import BlogArticle from "./pages/BlogArticle.tsx";
+import LegalNotice from "./pages/LegalNotice.tsx";
+import Privacy from "./pages/Privacy.tsx";
 
 // Charger l'administration séparément des pages publiques.
 const Admin = lazy(() => import("./pages/Admin.tsx"));
@@ -67,6 +69,8 @@ const App = () => (
             }
           />
 
+          <Route path="/mentions-legales" element={<LegalNotice />} />
+          <Route path="/confidentialite" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
 
